@@ -23,8 +23,12 @@
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=20261212">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-H9LF4GNZZC"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H9LF4GNZZC');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}
+var eu=/^Europe\//.test(tz)||/^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)/.test(tz),c=null;
+try{c=localStorage.getItem("imara-consent");}catch(e){}
+window.IMARA_EU=eu;window.imaraLoadGA=function(){if(window.imaraGA)return;window.imaraGA=1;var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id=G-H9LF4GNZZC";document.head.appendChild(s);gtag("js",new Date());gtag("config","G-H9LF4GNZZC");};
+if(!eu||c==="yes")window.imaraLoadGA();})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Imara Digital", "description": "Direct booking websites for lodges, camps and hotels in Kenya.", "url": "https://www.imaradigital.digital/lodge-websites-kenya", "telephone": "+255628802802", "email": "imaradigital.co@gmail.com", "areaServed": [{"@type": "Country", "name": "Kenya"}], "serviceType": "Lodge and hotel website design", "priceRange": "$200–$600"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I have to leave Booking.com?", "acceptedAnswer": {"@type": "Answer", "text": "No. Keep every platform you're on. Your own site runs alongside them and catches the guests who look you up by name. You pay commission on fewer nights, not on none."}}, {"@type": "Question", "name": "Can it show resident and non-resident rates?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We can show KES rates for residents and USD rates for international guests, side by side or on separate tabs. Whatever matches how you already quote."}}, {"@type": "Question", "name": "Can guests pay with M-Pesa?", "acceptedAnswer": {"@type": "Answer", "text": "We can show your Paybill or Till number, so a guest can pay a deposit once you've confirmed their dates on WhatsApp. The money goes straight to you. We never handle payments."}}, {"@type": "Question", "name": "You're not in my town. Does that matter?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything happens over WhatsApp: the call, the photos, the drafts and the changes. Most owners never need to meet us to get a finished site."}}, {"@type": "Question", "name": "What if I don't have good photos?", "acceptedAnswer": {"@type": "Answer", "text": "Send what you have. We'll tell you honestly which rooms need reshooting. Often a phone in good morning light is enough to start."}}, {"@type": "Question", "name": "Can I update it myself later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We show you how to change rates and text. For bigger changes, send us a WhatsApp message, or go on the monthly care plan and we handle it all."}}]}</script>
 </head>
@@ -150,9 +154,13 @@
       <div><h4>Where we build</h4><ul><li><a href="/lodge-websites-kenya">Kenya</a></li><li><a href="/lodge-websites-tanzania">Tanzania</a></li><li><a href="/hotel-websites-zanzibar">Zanzibar</a></li></ul></div>
       <div><h4>Talk to us</h4><ul><li><a href="https://wa.me/255628802802?text=Hi%20Imara%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20for%20my%20property%20in%20Kenya." data-loc="footer">WhatsApp +255 628 802 802</a></li><li><a href="mailto:imaradigital.co@gmail.com">imaradigital.co@gmail.com</a></li></ul></div>
     </div>
-    <div class="legal"><span>&copy; 2026 Imara Digital</span><span>Direct booking websites for East African lodges</span></div>
+    <div class="legal"><span>&copy; 2026 Imara Digital</span><span>Direct booking websites for East African lodges</span><button type="button" class="cookie-link" data-cookie-settings hidden>Cookie settings</button></div>
   </div>
 </footer>
+<div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Cookie choice" hidden>
+  <p>We use Google Analytics to see how visitors use this site. It only runs if you accept.</p>
+  <div class="cookie-btns"><button type="button" class="btn btn-ghost" data-consent="no">No thanks</button><button type="button" class="btn btn-blue" data-consent="yes">Accept</button></div>
+</div>
 <div class="mbar" aria-label="Quick contact">
   <a href="/calc" class="btn btn-ghost">Calculator</a>
   <a href="https://wa.me/255628802802?text=Hi%20Imara%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20for%20my%20property%20in%20Kenya." class="btn btn-wa" data-loc="sticky"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.28-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>WhatsApp us</a>

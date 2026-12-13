@@ -15,6 +15,22 @@
     else if (h.indexOf("mailto:") === 0) track("email_click", {});
   });
 
+  /* ---- cookie notice (visitors in Europe only) ---- */
+  var ck = d.getElementById("cookie");
+  function store(v) { try { localStorage.setItem("imara-consent", v); } catch (e) {} }
+  function stored() { try { return localStorage.getItem("imara-consent"); } catch (e) { return null; } }
+  if (w.IMARA_EU && ck) {
+    var setLink = d.querySelector("[data-cookie-settings]");
+    if (setLink) { setLink.hidden = false; setLink.addEventListener("click", function () { ck.hidden = false; }); }
+    if (!stored()) ck.hidden = false;
+    ck.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-consent]"); if (!b) return;
+      var v = b.getAttribute("data-consent"); store(v); ck.hidden = true;
+      if (v === "yes" && w.imaraLoadGA) w.imaraLoadGA();
+      if (v === "no" && w.imaraGA) { try { location.reload(); } catch (x) {} }
+    });
+  }
+
   /* ---- nav ---- */
   var nav = d.querySelector(".nav"), hero = d.querySelector(".hero, .page-hero");
   function onScroll() {
