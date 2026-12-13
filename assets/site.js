@@ -19,7 +19,7 @@
   var nav = d.querySelector(".nav"), hero = d.querySelector(".hero, .page-hero");
   function onScroll() {
     var y = w.scrollY || 0;
-    if (nav && !nav.classList.contains("light")) nav.classList.toggle("solid", y > 24);
+    if (nav && !nav.classList.contains("light")) { var hb = hero ? hero.offsetHeight - 72 : 0; nav.classList.toggle("solid", y > hb); nav.classList.toggle("glass", y > 24 && y <= hb); }
     var bar = d.querySelector(".mbar");
     if (bar) bar.classList.toggle("show", y > (hero ? hero.offsetHeight * 0.6 : 400));
   }
