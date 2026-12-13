@@ -370,7 +370,7 @@ details.more .inner{padding-top:22px}
 .final .actions{justify-content:center}
 
 /* ---------- footer ---------- */
-footer{background:var(--navy);color:var(--muted-d);padding:72px 0 40px;font-size:15px;border-top:1px solid var(--line-d)}
+footer{background:var(--navy);color:var(--muted-d);padding:72px 0 112px;font-size:15px;border-top:1px solid var(--line-d)}
 footer .cols{display:grid;gap:40px}
 @media (min-width:860px){footer .cols{grid-template-columns:1.6fr 1fr 1fr 1fr}}
 footer .brand{color:#fff}
@@ -386,7 +386,7 @@ footer .legal{margin-top:56px;padding-top:24px;border-top:1px solid var(--line-d
 .mbar.show{transform:none}
 .mbar .btn{flex:1;min-height:48px;padding:0 14px;font-size:15px}
 .mbar .btn-ghost{background:transparent;border-color:var(--line-d);color:#fff}
-@media (min-width:900px){.mbar{display:none}}
+@media (min-width:900px){.mbar{display:none}footer{padding-bottom:40px}}
 
 /* ---------- motion ---------- */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
