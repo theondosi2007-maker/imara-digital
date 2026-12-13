@@ -414,3 +414,13 @@ footer .legal{margin-top:56px;padding-top:24px;border-top:1px solid var(--line-d
 .load-mock .track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--blue),var(--blue-2));border-radius:6px;transform-origin:left;animation:load 2.4s var(--ease) infinite}
 @keyframes load{0%{transform:scaleX(0)}55%,100%{transform:scaleX(1)}}
 .load-mock .row{display:flex;justify-content:space-between}
+
+/* cookie notice */
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:520px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);padding:18px 20px}
+.cookie[hidden]{display:none}
+.cookie p{font-size:15px;line-height:1.5}
+.cookie-btns{display:flex;gap:10px;margin-top:14px;justify-content:flex-end}
+.cookie-btns .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media (min-width:900px){.cookie{left:24px;bottom:24px}}
+.cookie-link{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cookie-link[hidden]{display:none}
