@@ -158,7 +158,7 @@ section{padding:112px 0;position:relative}
 /* ---------- problem ---------- */
 .split{display:grid;gap:48px;align-items:start}
 @media (min-width:960px){.split{grid-template-columns:1fr 1fr;gap:80px}.split.mid{align-items:center}}
-.receipt{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:28px;font-variant-numeric:tabular-nums}
+.receipt{color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:28px;font-variant-numeric:tabular-nums}
 .receipt .r-head{display:flex;justify-content:space-between;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line)}
 .receipt .r-row{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px dashed var(--line);font-size:17px}
 .receipt .r-row.loss span:last-child{color:var(--loss);font-weight:600}
