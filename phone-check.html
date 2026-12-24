@@ -1,6 +1,6 @@
 <!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>2027 prices phone check</title>
 <style>body{margin:0;background:#ccc;display:flex;gap:12px}iframe{border:0;height:960px;flex:none}</style>
-<script>
+<body><script>
 var q=new URLSearchParams(location.search),w=(q.get("w")||"360,390").split(","),p=q.get("p")||"/",s=q.get("s")||"#pricing .tiers",y=+(q.get("y")||0);
 if(p.charAt(0)!=="/"||p.charAt(1)==="/")p="/";
 w.forEach(function(x){var f=document.createElement("iframe");f.style.width=parseInt(x,10)+"px";f.src=p;f.onload=function(){setTimeout(function(){var d=f.contentDocument,e=d.querySelector(s);d.documentElement.style.scrollBehavior="auto";d.querySelectorAll(".rv").forEach(function(r){r.classList.add("in")});if(e)f.contentWindow.scrollTo(0,e.getBoundingClientRect().top+f.contentWindow.scrollY-90+y);
