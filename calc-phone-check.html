@@ -20,10 +20,10 @@ log("done")})();
 async function cmp(){var tot=0,bad=[],long=[];
 var run=function(f,c,q,k){var d=f.contentDocument,set=function(n,v){var e=d.querySelector("[data-k="+n+"]");e.value=v;e.dispatchEvent(new (f.contentWindow.Event)("input",{bubbles:true}))};set("cur",c);set("rate",{USD:130,KES:17000,TZS:340000,EUR:120,GBP:105}[c]);set("rooms",q[0]);set("occ",q[1]);set("share",q[2]);d.querySelector("[data-pkg-btn="+k+"]").click()};
 var read=function(f){return [].map.call(f.contentDocument.querySelectorAll(".calc [data-o]"),function(e){return e.getAttribute("data-o")+"="+e.textContent}).join(";")};
-var settle=async function(A,B){var last="",n=0;while(n<4){await W(130);var r=read(A)+"#"+read(B);n=r===last?n+1:0;last=r}return last.split("#")};
+var settle=async function(A,B){var last="",n=0;while(n<5){await W(130);await new Promise(function(z){A.contentWindow.requestAnimationFrame(function(){B.contentWindow.requestAnimationFrame(z)})});var r=read(A)+"#"+read(B);n=r===last?n+1:0;last=r}return last.split("#")};
 var P2=[["calc","USD"],["calc","KES"],["calc","TZS"],["calc","EUR"],["calc","GBP"],["home","USD"],["home","KES"],["home","TZS"]],H=document.getElementById("h");
 await Promise.all(P2.map(async function(x){var A=await frame(H,"/t/old-"+x[0]+".html",390,800,1),B=await frame(H,"/t/new-"+x[0]+".html",W0,800,1);
-for(var q of [[1,20,10],[10,50,60],[45,80,90]])for(var k of ["starter","lodge","premium"]){run(A,x[1],q,k);run(B,x[1],q,k);var r=await settle(A,B);tot++;if(r[0]!==r[1])bad.push(x+q+k+r[0]+" <> "+r[1]);if(k==="premium"){var b=B.contentDocument.querySelector(".big"),D=B.contentDocument.documentElement;long.push(x[0]+" "+b.textContent+(b.scrollWidth>b.clientWidth?" BIGOVER":"")+(D.scrollWidth>D.clientWidth?" SCROLLS":""))}}}));
+for(var q of [[1,20,10],[10,50,60],[45,80,90]])for(var k of ["starter","lodge","premium"]){run(A,x[1],q,k);run(B,x[1],q,k);var r=await settle(A,B);tot++;if(r[0]!==r[1])bad.push(x+q+k+r[0]+" <> "+r[1]);if(k==="premium"){var b=B.contentDocument.querySelector(".big"),D=B.contentDocument.documentElement;long.push(x[0]+" "+b.textContent+(function(){var R=B.contentDocument.createRange();R.selectNodeContents(b);var x=R.getBoundingClientRect().right,y=b.closest(".result").getBoundingClientRect().right;return x>y?" BIGCUT":""})()+(D.scrollWidth>D.clientWidth?" SCROLLS":""))}}}));
 log("checked "+tot+" settled results, live version against the fixed one: "+(tot-bad.length)+" the same, "+bad.length+" different "+bad.slice(0,2).join(" ## "));log("at "+W0+" px: "+long.join(" / "));log("done")}
 
 </script></body></html>
