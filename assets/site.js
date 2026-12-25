@@ -91,10 +91,17 @@
     function set(k, v) { outs(k).forEach(function (el) { el.textContent = v; }); }
     function anim(k, target, f) {
       outs(k).forEach(function (el, i) {
-        var key = k + i, from = typeof tw[key] === "number" ? tw[key] : target; tw[key] = target;
-        if (reduced || from === target) { el.textContent = f(target); return; }
-        var t0 = performance.now(), dur = 420;
-        (function step(t) { var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3); el.textContent = f(from + (target - from) * e); if (p < 1) requestAnimationFrame(step); })(t0);
+        var a = tw[k + i] || (tw[k + i] = { now: target, id: 0 }), from = a.now, id = ++a.id, dur = 420, t0;
+        if (reduced || from === target) { a.now = target; el.textContent = f(target); return; }
+        el.textContent = f(from);
+        requestAnimationFrame(function step(t) {
+          if (a.id !== id) return; // a newer change took over
+          if (t0 === undefined) t0 = t - 16; // count from the first frame: the clock at the tap can be ahead of it
+          var p = Math.min((t - t0) / dur, 1);
+          a.now = p < 1 ? from + (target - from) * (1 - Math.pow(1 - p, 3)) : target;
+          el.textContent = f(a.now);
+          if (p < 1) requestAnimationFrame(step);
+        });
       });
     }
     function val(k, dflt) { var el = q(k); if (!el) return dflt; var v = parseFloat(el.value); return isNaN(v) ? dflt : v; }
