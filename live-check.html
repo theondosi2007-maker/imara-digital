@@ -1,0 +1,4 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Live phone check</title>
+<style>body{margin:0;background:#e9edf5}#v{display:flex;gap:12px;justify-content:center}#v div{overflow:hidden;flex:none;height:100vh;background:#fff}iframe{border:0;display:block}</style></head><body><div id="v"></div><script>
+var P=new URLSearchParams(location.search);(P.get("f")||"calc|390|1300").split(",").forEach(function(s){var a=s.split("|"),b=document.createElement("div"),f=document.createElement("iframe");b.style.width=a[1]+"px";f.style.width=a[1]+"px";f.style.height="14000px";f.style.marginTop="-"+(a[2]||0)+"px";f.src="https://www.imaradigital.digital/"+(a[0]==="home"?"":a[0]);b.appendChild(f);document.getElementById("v").appendChild(b)});
+</script></body></html>
