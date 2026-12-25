@@ -213,6 +213,7 @@ details.more .inner{padding-top:22px}
 .seg button{border:0;background:none;border-radius:10px;padding:10px 6px;font-size:14px;font-weight:600;cursor:pointer;line-height:1.25;color:var(--muted)}
 .seg button small{display:block;font-weight:500;font-size:12px}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(8,24,55,.14)}
+@media (max-width:359px){.seg button{padding:10px 2px;font-size:13px}}
 .result{background:var(--navy);color:#fff;border-radius:24px;padding:28px;position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
 @media (min-width:700px){.result{padding:40px}}
 @media (min-width:980px){.result.sticky{position:sticky;top:96px}}
