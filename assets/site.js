@@ -77,7 +77,7 @@
     EUR: { sym: "€", per: 0.92, step: 5 },
     GBP: { sym: "£", per: 0.79, step: 5 }
   };
-  var PK = C.pkgs || { starter: { name: "Starter", usd: 250 }, lodge: { name: "Lodge", usd: 450 }, premium: { name: "Premium", usd: 900, from: true } };
+  var PK = C.pkgs || { starter: { name: "Starter", usd: 200 }, lodge: { name: "Lodge", usd: 400 }, premium: { name: "Premium", usd: 600 } };
 
   function calc(root) {
     var q = function (k) { return root.querySelector('[data-k="' + k + '"]'); };
