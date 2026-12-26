@@ -10,7 +10,7 @@
 
 ## Prices (paid once, until 31 December 2026)
 
-- Starter, $200: one-page site with a WhatsApp booking button, on your own domain
+- Starter, $200: one-page site with a WhatsApp booking button, on your own domain (domain priced separately)
 - Lodge, $300 to $400: a few pages, room rates, menu and Google setup
 - Premium, $600: custom design and motion
 - Care plan: $30 a month billed quarterly, or $300 a year
