@@ -339,8 +339,8 @@ details.more .inner{padding-top:22px}
 .ptable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ptable tr{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px 8px;margin-bottom:12px}
 .ptable tbody th{border:0;padding:0 0 14px;font-size:22px}
-.ptable td{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;font-size:16px;text-align:right}
-.ptable td::before{content:attr(data-l);font-size:14px;text-align:left;flex:none}
+.ptable td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;font-size:16px;text-align:right}
+.ptable td::before{content:attr(data-l);font-size:13.5px;text-align:left;flex:0 .01 auto}
 .ptable td b{font-size:18px}
 }
 @media (min-width:1000px){.areas.three{grid-template-columns:repeat(3,1fr)}}
