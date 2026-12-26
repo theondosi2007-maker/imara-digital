@@ -10,15 +10,17 @@
 
 ## Prices (paid once, until 31 December 2026)
 
-- Starter, $200: one-page site with a WhatsApp booking button, on your own domain
-- Lodge, $300 to $400: a few pages, room rates, menu and Google setup
-- Premium, $600: custom design and motion
+- Starter, $250 or KES 32,000 (about TZS 700,000): one-page site with a WhatsApp booking button, on your own domain
+- Lodge, $450 or KES 58,000 (about TZS 1,250,000): a few pages, room rates, menu and Google setup
+- Premium, from $900 (about KES 117,000 or TZS 2,500,000): custom design and motion
 - Care plan: $30 a month billed quarterly, or $300 a year
+- Payment: half before work starts, half before the site goes live. A demo is free.
 - Sites go live in about 5 working days once photos and room details are in.
 
 ## Pages
 
 - [Home](https://www.imaradigital.digital/): what Imara builds, pricing and FAQ
+- [What a safari lodge website costs](https://www.imaradigital.digital/safari-lodge-website-cost): 2027 prices in USD, KES and TZS, what each package includes, and how payment works
 - [About](https://www.imaradigital.digital/about): who runs Imara Digital and where it is based
 - [Engoitoi Tours case study](https://www.imaradigital.digital/work/engoitoi): a direct-booking safari website for a company in Arusha, Tanzania
 - [Lodge websites in Kenya](https://www.imaradigital.digital/lodge-websites-kenya)
