@@ -1,11 +1,14 @@
 <!doctype html><meta name="robots" content="noindex"><title>Phone widths</title>
-<style>body{margin:0;background:#888;font:14px sans-serif}#r{display:flex;gap:12px;padding:8px}iframe{border:0;background:#fff;flex:none}pre{background:#fff;margin:8px;padding:8px;white-space:pre-wrap}</style>
-<div id="r"></div><pre id="o"></pre>
+<style>body{margin:0;background:#888;font:14px sans-serif}#r{display:flex;gap:10px;padding:6px}iframe{border:0;background:#fff;flex:none}pre{background:#fff;margin:6px;padding:6px;white-space:pre-wrap}</style>
+<div id="r" aria-hidden="true"></div><pre id="o"></pre>
 <script>
-var q=new URLSearchParams(location.search),p=q.get('p')||'/safari-lodge-website-cost',ws=(q.get('w')||'320,360,390,412').split(','),y=+q.get('y')||0,h=q.get('h')||760,o=[];
-ws.forEach(function(w){var f=document.createElement('iframe');f.width=w;f.height=h;f.src=p;document.getElementById('r').appendChild(f);
-f.onload=function(){setTimeout(function(){var d=f.contentDocument,W=f.contentWindow,s=d.createElement('style');s.textContent='.rv{opacity:1!important;transform:none!important}vercel-live-feedback{display:none!important}html{scroll-behavior:auto!important}';d.head.appendChild(s);
-var de=d.documentElement,bad=[];d.querySelectorAll('main *,footer *').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.right>de.clientWidth+1&&!e.closest('.glow,.grid-bg'))bad.push(e.tagName+'.'+e.className)});
-o.push(w+': page width '+de.scrollWidth+' of '+de.clientWidth+', height '+de.scrollHeight+', too wide: '+(bad.slice(0,5).join(' | ')||'none'));document.getElementById('o').textContent=o.join('\n');
-var a=q.get('a');if(a){var t=d.querySelector(a);if(t)W.scrollTo(0,t.getBoundingClientRect().top+W.scrollY+y)}else W.scrollTo(0,y);},900)}});
+// ?f=width@anchor@offset;...&h=height&p=page   widths are the page's own width (15px added for the scroll bar)
+var q=new URLSearchParams(location.search),p=q.get('p')||'/safari-lodge-website-cost',h=q.get('h')||900,o=[],L=(q.get('f')||'360;390').split(';'),n=0;
+L.forEach(function(s){var a=s.split('@'),f=document.createElement('iframe');f.width=+a[0]+15;f.height=h;f.src=a[3]||p;f.setAttribute('aria-hidden','true');document.getElementById('r').appendChild(f);
+f.onload=function(){setTimeout(function(){var d=f.contentDocument,W=f.contentWindow,st=d.createElement('style');st.textContent='.rv{opacity:1!important;transform:none!important;transition:none!important}vercel-live-feedback{display:none!important}html{scroll-behavior:auto!important}';d.head.appendChild(st);
+if(q.get('open'))d.querySelectorAll('details').forEach(function(x){x.open=true});
+var de=d.documentElement,bad=[];d.querySelectorAll('main *,footer *').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.right>de.clientWidth+1&&!e.closest('.glow,.grid-bg,.stage'))bad.push(e.tagName+'.'+e.className)});
+o.push(a.join(' ')+': page width '+de.scrollWidth+' of '+de.clientWidth+', height '+de.scrollHeight+', too wide: '+(bad.slice(0,5).join(' | ')||'none'));
+var t=a[1]&&d.querySelector(a[1]),y=+(a[2]||0);W.scrollTo(0,(t?t.getBoundingClientRect().top+W.scrollY:0)+y);
+if(++n==L.length)document.getElementById('o').textContent=o.join('\n')+'\nALL DONE';},900)}});
 </script>
