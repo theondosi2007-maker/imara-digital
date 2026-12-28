@@ -1,13 +1,17 @@
 <!doctype html><meta name="robots" content="noindex"><title>Page check</title>
-<style>body{margin:0;background:#888;font:14px monospace;overflow:hidden}#r{display:flex;gap:0}#r div{overflow:hidden;flex:none}iframe{border:0;background:#fff;transform-origin:0 0}pre{position:fixed;left:0;bottom:0;margin:0;background:#fff;white-space:pre-wrap;display:none}</style>
-<div id="r"></div><pre id="o"></pre>
+<style>body{margin:0;background:#888;font:13px/1.35 monospace;overflow:hidden}#r{display:flex}#r div{overflow:hidden;flex:none}iframe{border:0;background:#fff;transform-origin:0 0}pre{position:fixed;left:0;bottom:0;margin:0;background:#fff;white-space:pre-wrap}</style>
+<div id="r"></div><pre id="o">ready</pre>
 <script>
-// ?p=page&w=390,390&y=0,640&z=1.5&h=900[&info=1][&live=1]
-var q=new URLSearchParams(location.search),p=q.get('p'),z=+q.get('z')||1,h=+q.get('h')||900,ws=(q.get('w')||'390').split(','),ys=(q.get('y')||'0').split(','),o=[],n=0;
-setTimeout(function(){ys.forEach(function(y,i){var w=+(ws[i]||ws[0]),b=document.createElement('div'),f=document.createElement('iframe');b.style.width=w*z+'px';b.style.height=h+'px';f.width=w+15;f.height=h/z;f.style.transform='scale('+z+')';f.src=(q.get('p'+i)||p);b.appendChild(f);document.getElementById('r').appendChild(b);
-f.onload=function(){var d=f.contentDocument,W=f.contentWindow,st=d.createElement('style');st.textContent='.rv{opacity:1!important;transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}vercel-live-feedback{display:none!important}html{scroll-behavior:auto!important}'+(q.get('live')?'':'.nav{position:absolute!important}.mbar{display:none!important}');d.head.appendChild(st);d.querySelectorAll('img[loading]').forEach(function(x){x.loading='eager'});
-setTimeout(function(){var de=d.documentElement,bad=[];d.querySelectorAll('main *,footer *').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.right>de.clientWidth+1&&!e.closest('.glow,.grid-bg,.stage'))bad.push(e.tagName+'.'+e.className)});
-var t=isNaN(y)&&d.querySelector(y);W.scrollTo(0,t?t.getBoundingClientRect().top+W.scrollY-90:+y);
-var secs=[].map.call(d.querySelectorAll('main>section'),function(s){return Math.round(s.getBoundingClientRect().top+W.scrollY)});
-o.push(w+': '+de.scrollWidth+'/'+de.clientWidth+' h '+de.scrollHeight+' secs '+secs+' too wide: '+(bad.slice(0,6).join(' | ')||'none'));var pre=document.getElementById('o');pre.textContent=o.join('\n');if(q.get('info'))pre.style.display='block'},900)}})},1500);
+// ?p=page&w=390,390&y=0,626&z=1.5&h=940[&live=1]   g = load, n = next screens, i = hide text, m = measure every page
+var q=new URLSearchParams(location.search),p=q.get('p')||'/',z=+q.get('z')||1,h=+q.get('h')||940,ws=(q.get('w')||'390').split(','),ys=(q.get('y')||'0').split(','),pre=document.getElementById('o'),F=[];
+var CSS='.rv{opacity:1!important;transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}vercel-live-feedback{display:none!important}html{scroll-behavior:auto!important}'+(q.get('live')?'':'.nav{position:absolute!important}.mbar{display:none!important}');
+function prep(f){var d=f.contentDocument,st=d.createElement('style');st.textContent=CSS;d.head.appendChild(st);d.querySelectorAll('img[loading]').forEach(function(x){x.loading='eager'})}
+function info(f){var d=f.contentDocument,W=f.contentWindow,de=d.documentElement,bad=[];d.querySelectorAll('main *,footer *').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.right>de.clientWidth+1&&!e.closest('.glow,.grid-bg,.stage'))bad.push(e.tagName+'.'+e.className)});
+var br=[].filter.call(d.images,function(i){return i.complete&&!i.naturalWidth}).length;
+return de.clientWidth+': '+de.scrollWidth+' h '+de.scrollHeight+' secs '+[].map.call(d.querySelectorAll('main>section'),function(s){return Math.round(s.getBoundingClientRect().top+W.scrollY)})+' broken pics '+br+' too wide: '+(bad.slice(0,6).join(' | ')||'none')}
+function load(){pre.textContent='';ys.forEach(function(y,i){var w=+(ws[i]||ws[0]),b=document.createElement('div'),f=document.createElement('iframe');b.style.width=w*z+'px';b.style.height=h+'px';f.width=w+15;f.height=h/z;f.style.transform='scale('+z+')';f.src=q.get('p'+i)||p;b.appendChild(f);document.getElementById('r').appendChild(b);F.push(f);
+f.onload=function(){prep(f);setTimeout(function(){var d=f.contentDocument,t=isNaN(y)&&d.querySelector(y),W=f.contentWindow;W.scrollTo(0,t?t.getBoundingClientRect().top+W.scrollY-90:+y);pre.textContent+=info(f)+'\n'},700)}})}
+function measure(){document.getElementById('r').innerHTML='';pre.textContent='';var P=['/','/work/two-mountains-lodge','/work/engoitoi','/lodge-websites-kenya','/lodge-websites-tanzania','/hotel-websites-zanzibar','/safari-lodge-website-cost','/calc','/about','/404.html'],J=[];P.forEach(function(a){[320,360,390,1024,1440].forEach(function(w){J.push([a,w])})});
+(function go(){var j=J.shift();if(!j){pre.textContent+='ALL DONE';return}var f=document.createElement('iframe');f.width=j[1]+15;f.height=900;f.style.position='absolute';f.style.opacity=.01;f.src=j[0];document.body.appendChild(f);f.onload=function(){prep(f);setTimeout(function(){var s=info(f);pre.textContent+=j[0]+' '+s.replace(/ h .* broken/,' broken')+'\n';f.remove();go()},250)}})()}
+addEventListener('keydown',function(e){if(e.key=='g')load();if(e.key=='i')pre.style.display=pre.style.display?'':'none';if(e.key=='m')measure();if(e.key=='n')F.forEach(function(f){f.contentWindow.scrollBy(0,(h/z)*F.length)})});
 </script>
