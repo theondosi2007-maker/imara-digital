@@ -4,10 +4,10 @@
 <script>
 // ?f=width@anchor@offset;...&h=height&p=page   widths are the page's own width (15px added for the scroll bar)
 var q=new URLSearchParams(location.search),p=q.get('p')||'/safari-lodge-website-cost',h=q.get('h')||900,o=[],L=(q.get('f')||'360;390').split(';'),n=0;
-L.forEach(function(s){var a=s.split('@'),f=document.createElement('iframe');f.width=+a[0]+15;f.height=h;f.src=a[3]||p;f.setAttribute('aria-hidden','true');document.getElementById('r').appendChild(f);
-f.onload=function(){setTimeout(function(){var d=f.contentDocument,W=f.contentWindow,st=d.createElement('style');st.textContent='.rv{opacity:1!important;transform:none!important;transition:none!important}vercel-live-feedback{display:none!important}html{scroll-behavior:auto!important}';d.head.appendChild(st);
+L.forEach(function(s){var a=s.split('@'),f=document.createElement('iframe');var z=+q.get('z')||1;f.width=+a[0]+15;f.height=h/z;f.style.zoom=z;f.src=a[3]||p;f.setAttribute('aria-hidden','true');document.getElementById('r').appendChild(f);
+f.onload=function(){setTimeout(function(){var d=f.contentDocument,W=f.contentWindow,st=d.createElement('style');st.textContent='.rv{opacity:1!important;transform:none!important;transition:none!important}vercel-live-feedback{display:none!important}html{scroll-behavior:auto!important}'+(q.get('flat')?'.nav{position:absolute!important}.mbar{display:none!important}*,*::before,*::after{animation:none!important}':'');d.head.appendChild(st);
 if(q.get('open'))d.querySelectorAll('details').forEach(function(x){x.open=true});
-var de=d.documentElement,bad=[];d.querySelectorAll('main *,footer *').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.right>de.clientWidth+1&&!e.closest('.glow,.grid-bg,.stage'))bad.push(e.tagName+'.'+e.className)});
+d.querySelectorAll('img[loading]').forEach(function(x){x.loading='eager'});var de=d.documentElement,bad=[];d.querySelectorAll('main *,footer *').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.right>de.clientWidth+1&&!e.closest('.glow,.grid-bg,.stage'))bad.push(e.tagName+'.'+e.className)});
 o.push(a.join(' ')+': page width '+de.scrollWidth+' of '+de.clientWidth+', height '+de.scrollHeight+', too wide: '+(bad.slice(0,5).join(' | ')||'none'));
 var t=a[1]&&d.querySelector(a[1]),y=+(a[2]||0);W.scrollTo(0,(t?t.getBoundingClientRect().top+W.scrollY:0)+y);
 if(++n==L.length)document.getElementById('o').textContent=o.join('\n')+'\nALL DONE';},900)}});
